@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Área do Aluno</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:#0a0a0a;
+  color:#fff;
+}
+
+.container{
+  max-width:900px;
+  margin:auto;
+  padding:20px;
+}
+
+h1,h2{
+  text-align:center;
+  color:#4BE3B5;
+}
+
+.menu{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-top:20px;
+}
+
+.btn{
+  padding:15px;
+  background:#111;
+  border:1px solid #4BE3B5;
+  border-radius:10px;
+  cursor:pointer;
+  text-align:center;
+  font-weight:bold;
+}
+
+.btn:hover{
+  background:#4BE3B5;
+  color:#000;
+}
+
+.player{
+  margin-top:30px;
+  display:none;
+}
+
+video{
+  width:100%;
+  border-radius:10px;
+}
+
+.next-btn{
+  margin-top:15px;
+  padding:12px;
+  background:#4BE3B5;
+  border:none;
+  border-radius:10px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.text-content{
+  display:none;
+  margin-top:20px;
+  background:#111;
+  padding:20px;
+  border-radius:10px;
+  line-height:1.8;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🎓 Área do Aluno</h1>
+
+<h2>🎥 Aulas em Vídeo</h2>
+
+<div class="menu">
+<div class="btn" onclick="playVideo(0)">Aula 1</div>
+<div class="btn" onclick="playVideo(1)">Aula 2</div>
+<div class="btn" onclick="playVideo(2)">Aula 3</div>
+<div class="btn" onclick="playVideo(3)">Aula 4</div>
+<div class="btn" onclick="playVideo(4)">Aula 5</div>
+<div class="btn" onclick="playVideo(5)">Aula 6</div>
+<div class="btn" onclick="playVideo(6)">Aula 7</div>
+<div class="btn" onclick="playVideo(7)">Aula 8</div>
+<div class="btn" onclick="playVideo(8)">Aula 9</div>
+<div class="btn" onclick="playVideo(9)">Aula 10</div>
+<div class="btn" onclick="playVideo(10)">Aula 11</div>
+<div class="btn" onclick="playVideo(11)">Aula 12</div>
+<div class="btn" onclick="playVideo(12)">Aula 13</div>
+</div>
+
+<div class="player" id="playerBox">
+  <video id="videoPlayer" controls></video>
+  <button class="next-btn" onclick="nextAula()">➡️ Próxima Aula</button>
+</div>
+
+<h2 style="margin-top:40px;">📚 Aulas em Texto</h2>
+
+<div class="menu" id="menuTextos"></div>
+
+<div id="text-container"></div>
+
+</div>
+
+<script>
+
+// VÍDEOS
+let aulas = [
+"https://files.catbox.moe/vq4ji1.mp4",
+"https://files.catbox.moe/055r97.mp4",
+"https://files.catbox.moe/di2a9x.mp4",
+"https://files.catbox.moe/gpxos3.mp4",
+"https://files.catbox.moe/c3dz6g.mp4",
+"https://files.catbox.moe/2w3db7.mp4",
+"https://files.catbox.moe/qpath5.mp4",
+"https://files.catbox.moe/vtm19l.mp4",
+"https://files.catbox.moe/l9gcly.mp4",
+"https://files.catbox.moe/l4lvqc.mp4",
+"https://files.catbox.moe/hym0aj.mp4",
+"https://files.catbox.moe/fu2f6n.mp4",
+"https://files.catbox.moe/voa1zw.mp4"
+];
+
+let currentIndex = 0;
+
+function playVideo(index){
+  let player = document.getElementById("videoPlayer");
+  let box = document.getElementById("playerBox");
+
+  currentIndex = index;
+  player.src = aulas[index];
+  box.style.display = "block";
+  player.play();
+}
+
+function nextAula(){
+  if(currentIndex < aulas.length - 1){
+    currentIndex++;
+    playVideo(currentIndex);
+  }
+}
+
+document.getElementById("videoPlayer").addEventListener("ended", nextAula);
+
+// TEXTOS
+const textos = [
+`1. Como começar a falar inglês do zero
+
+Aprender a falar inglês começa muito antes de você realmente “falar” com alguém...`,
+
+`2. Como treinar a fala sozinho
+
+Muitas pessoas acham que só dá para aprender inglês falando com outras pessoas...`,
+
+`3. Como aprender a montar frases em inglês
+
+Uma das maiores dificuldades de quem aprende inglês é montar frases...`,
+
+`4. Como melhorar a pronúncia rapidamente
+
+A pronúncia é uma parte essencial da fala...`,
+
+`5. Como perder o medo de falar inglês
+
+O medo de errar é um dos maiores obstáculos...`,
+
+`6. Como usar frases prontas para falar mais rápido
+
+Uma das formas mais rápidas de começar a falar inglês...`,
+
+`7. Como treinar escuta e fala ao mesmo tempo
+
+Ouvir e falar devem andar juntos...`,
+
+`8. Como criar uma rotina para aprender a falar inglês
+
+Para aprender a falar inglês, você precisa de consistência...`,
+
+`9. Como pensar em inglês
+
+Pensar em inglês é um passo importante...`,
+
+`10. Como evoluir do básico para o avançado
+
+No começo, você aprende frases simples...`,
+
+`11. Como usar o inglês no seu dia a dia
+
+Uma das formas mais eficazes de aprender...`,
+
+`12. Como melhorar sua fluência com repetição inteligente
+
+Muitas pessoas repetem palavras, mas não evoluem...`,
+
+`13. Como treinar conversas reais mesmo sem parceiro
+
+Você não precisa de outra pessoa para treinar...`,
+
+`14. Como aprender inglês ouvindo muito
+
+Ouvir inglês constantemente é essencial...`,
+
+`15. Como transformar erros em aprendizado rápido
+
+Errar não é um problema...`,
+
+`16. Como expandir seu vocabulário falando
+
+Em vez de decorar listas de palavras...`,
+
+`17. Como criar confiança ao falar inglês
+
+A confiança vem com prática...`,
+
+`18. Como aprender inglês de forma natural
+
+O aprendizado natural acontece...`,
+
+`19. Como usar vídeos para aprender a falar
+
+Vídeos são uma excelente ferramenta...`,
+
+`20. Como melhorar sua velocidade ao falar
+
+No início, você fala devagar...`,
+
+`21. Como aprender inglês com consistência
+
+A consistência é o fator mais importante...`,
+
+`22. Como usar o inglês sem traduzir
+
+Traduzir tudo na cabeça atrasa sua fala...`,
+
+`23. Como treinar sua mente para responder rápido
+
+Uma forma de melhorar sua resposta...`,
+
+`24. Como melhorar com prática contínua
+
+A prática constante é o que transforma...`,
+
+`25. Como alcançar fluência falando todos os dias
+
+A fluência não vem de um dia para o outro...`
+];
+
+// MENU TEXTOS
+let menu = document.getElementById("menuTextos");
+textos.forEach((_,i)=>{
+  menu.innerHTML += `<div class="btn" onclick="showText(${i})">Aula ${i+1}</div>`;
+});
+
+function showText(i){
+  document.getElementById("text-container").innerHTML =
+  `<div class="text-content" style="display:block;">${textos[i]}</div>`;
+}
+
+</script>
+
+</body>
+</html>
